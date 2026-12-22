@@ -27,3 +27,6 @@ dist/
 # Worktrees aislados de los subagentes
 .claude/worktrees/
 .claude/launch.json
+
+# Salida del generador de perfil (README de GitHub y textos de LinkedIn)
+out/

@@ -164,7 +164,10 @@ if (facts) {
   const stages = facts.career?.stages;
   need(Array.isArray(stages) && stages.length > 0, 'career.stages (lista no vacía)');
   (stages ?? []).forEach((s, i) => {
-    need(s.id && s.title, `career.stages[${i}].id/title`);
+    need(s.id && s.title && s.key && s.company, `career.stages[${i}].id/key/company/title`);
+    for (const [code, d] of Object.entries(dicts)) {
+      for (const k of [`e.${s.key}.w`, `k.${i}`]) need(k in d, `career.stages[${i}]: falta "${k}" en ${code}.json`);
+    }
     need(YM_RE.test(s.start ?? ''), `career.stages[${i}].start (AAAA-MM)`);
     need(s.end === null || YM_RE.test(s.end ?? ''), `career.stages[${i}].end (AAAA-MM o null)`);
   });

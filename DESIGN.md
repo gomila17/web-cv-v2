@@ -30,7 +30,7 @@ Tokens CSS en `:root`; tema por `prefers-color-scheme` y forzable con `html[data
 | `--accent-ink` | `#3A51C6` | `#58a6ff` | Enlaces y texto en acento |
 | `--primary-bg` | `#3A51C6` | `#58a6ff` | Botón primario |
 | `--violet` | `#6639BA` | `#a78bfa` | Solo detalles (bloque de largo plazo, pulso "en curso") |
-| `--band-bg` | `#202A42` | `#161b22` | Pie y bandas oscuras |
+| `--band-bg` | `#E2E5EF` | `#161b22` | Pie y bloque de lección (claro en modo claro desde 2026-12-22) |
 
 El resto de tokens (manchas, resplandores, disco de la foto, filtros, cabecera fija) están en la referencia. **Regla:** cualquier color nuevo pasa por el script de contraste (`v5-contraste.js`), que hoy da 0 fallos.
 
@@ -44,7 +44,7 @@ El resto de tokens (manchas, resplandores, disco de la foto, filtros, cabecera f
 ## 4. Layout
 
 - Contenedor `max-width: 60rem`, margen lateral 16 px en móvil (`--gutter`), móvil primero.
-- **Orden de secciones:** Hero → Sobre mí → Qué hago *(plano)* → Experiencia → Proyecto homepanel *(plano)* → Homelab → Stack *(plano)* → Formación → Contacto/pie *(banda oscura)*.
+- **Orden de secciones:** Hero → Sobre mí → Qué hago *(plano)* → Experiencia → Proyecto homepanel *(plano)* → Homelab → Stack *(plano)* → Formación → Contacto/pie *(banda)*.
 - Las secciones alternan papel y plano tonal; cada plano lleva un resplandor en una esquina distinta.
 - Hero de dos columnas en escritorio (texto + foto), apilado en móvil, con borde inferior en diagonal.
 - Sin desborde horizontal a 360 y 1280 px (requisito, no deseo).

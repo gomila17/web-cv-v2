@@ -8,6 +8,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { writeCvHash } from './cv-hash.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -32,21 +33,30 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 fs.mkdirSync(OUT, { recursive: true });
+// Los PDF se generan aparte y se copian al final: escribir en src/ reconstruye dist/ si `npm run dev` está en marcha.
+const TMP = path.join(ROOT, 'out/.cv-pdf');
+fs.mkdirSync(TMP, { recursive: true });
+// Fuera de dist/: el servidor de desarrollo lo borra al reconstruir y Edge aún puede tener ficheros abiertos.
+const PROFILE = path.join(ROOT, 'out/.cv-profile');
 let failed = false;
 for (const l of ['es', 'en']) {
-  const out = path.join(OUT, `Toni-Gomila-CV-${l.toUpperCase()}.pdf`);
+  const out = path.join(TMP, `Toni-Gomila-CV-${l.toUpperCase()}.pdf`);
   fs.rmSync(out, { force: true });
   // Asíncrono a propósito: con spawnSync el servidor de este mismo proceso no podría responder al navegador.
   const status = await new Promise((resolve) => {
     const p = spawn(browser, ['--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--no-first-run',
-      `--user-data-dir=${path.join(ROOT, 'dist/.cv-profile')}`, `--print-to-pdf=${out}`, `http://127.0.0.1:${port}/${l}/cv.html`], { stdio: 'ignore' });
+      `--user-data-dir=${PROFILE}`, `--print-to-pdf=${out}`, `http://127.0.0.1:${port}/${l}/cv.html`], { stdio: 'ignore' });
     const timer = setTimeout(() => { p.kill(); resolve('tiempo agotado'); }, 60000);
     p.on('exit', (code) => { clearTimeout(timer); resolve(code); });
   });
   const ok = fs.existsSync(out) && fs.statSync(out).size > 1000;
-  console.log(`${ok ? 'OK ' : 'FALLO'} ${path.relative(ROOT, out)}${ok ? ` (${Math.round(fs.statSync(out).size / 1024)} KB)` : ` (estado ${status})`}`);
+  console.log(`${ok ? 'OK ' : 'FALLO'} ${path.basename(out)}${ok ? ` (${Math.round(fs.statSync(out).size / 1024)} KB)` : ` (estado ${status})`}`);
   failed ||= !ok;
 }
 server.close();
-fs.rmSync(path.join(DIST, '.cv-profile'), { recursive: true, force: true });
+try { fs.rmSync(PROFILE, { recursive: true, force: true }); } catch { /* Edge aún lo está soltando: es temporal */ }
+if (!failed) {
+  writeCvHash();
+  for (const f of fs.readdirSync(TMP)) fs.copyFileSync(path.join(TMP, f), path.join(OUT, f));
+}
 process.exit(failed ? 1 : 0);

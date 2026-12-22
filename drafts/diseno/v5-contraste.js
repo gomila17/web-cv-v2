@@ -14,7 +14,7 @@ const T = {
     bg: '#EDEDED', plane: '#E2E5EF', surface: '#FBFBFA', ink: '#202A42', muted: '#4A5470', accentInk: '#3A51C6',
     onPrimary: '#FFFFFF', primary: '#3A51C6', violet: '#6639BA', ok: '#1A7F37', orange: '#B3470A',
     ctl: '#5A6480', line: '#A9AFC2', accent: '#526DE5',
-    band: '#202A42', bandInk: '#EDEDED', bandMuted: '#C5CBE0', bandLabel: '#A9B8FF', bandPrimary: '#A9B8FF', bandOnPrimary: '#202A42',
+    band: '#E2E5EF', bandInk: '#202A42', bandMuted: '#4A5470', bandLabel: '#3A51C6', bandPrimary: '#3A51C6', bandOnPrimary: '#FFFFFF',
     heroTop: '#E1E5F3', heroMid: '#E8E9EF', orb1: [[82, 109, 229], .12], orb2: [[102, 57, 186], .09],
     planeWash: [[82, 109, 229], .13], ghost: [[82, 109, 229], .22],
     headBg: [[237, 237, 237], .97], sweep: [[82, 109, 229], .12], discTop: '#6179E8', discBot: '#3A51C6'

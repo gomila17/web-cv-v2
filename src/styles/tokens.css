@@ -48,13 +48,13 @@
   --net-op:.5;                     /* opacidad de la red de nodos */
   --sweep:rgba(82,109,229,.12);    /* barrido sobre el diagrama */
 
-  /* Banda oscura (pie) */
-  --band-bg:#202A42;
-  --band-fg:#EDEDED;
-  --band-muted:#C5CBE0;
-  --band-label:#A9B8FF;
-  --band-primary:#A9B8FF;
-  --band-on-primary:#202A42;
+  /* Banda del pie y de la lección: tono de plano en claro */
+  --band-bg:#E2E5EF;
+  --band-fg:#202A42;
+  --band-muted:#4A5470;
+  --band-label:#3A51C6;
+  --band-primary:#3A51C6;
+  --band-on-primary:#FFFFFF;
 
   /* Foto: disco de marca detrás del recorte */
   --disc:linear-gradient(165deg,#6179E8 0%,#526DE5 45%,#3A51C6 100%);

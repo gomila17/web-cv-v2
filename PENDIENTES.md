@@ -78,3 +78,13 @@ Preparada el 2026-10-18: CI verde, release `latest` publicada, guía en `deploy/
 - [x] **Frase final del perfil** ("Esta web está hecha así"): fuera del PDF, se queda en la web (`cv.mjs` la quita y falla si el texto cambia de forma que ya no se pueda).
 - [x] **CV con teléfono**: no. La versión pública basta; si una empresa lo pide, se lo das tú.
 - [ ] **Despliegue**: el encargo para el agente del homelab está en `drafts/privado/despliegue-para-agente-homelab.md` (fuera de git). Cuando termine, Toni da de alta Search Console y se actualizan LinkedIn y el perfil de GitHub.
+
+## Perfil desde una sola fuente (2026-12-22)
+
+Flujo en `CONTRACTS.md` §9. Nada publicado todavía.
+
+- [ ] Confirmar los textos nuevos (puesto actual, homelab, "Acerca de" de LinkedIn) en ES y EN.
+- [ ] Puesto actual: añadir viñetas y tecnologías (`e.v.1…`, `tech`) cuando Toni quiera contarlas.
+- [ ] Decidir el titular de LinkedIn y si el titular "Java · Spring · Oracle" de web y tarjetas sigue valiendo.
+- [ ] Publicar con aprobación: fusionar la web, `npm run publicar:github`, pegar LinkedIn.
+- [ ] Perfil de GitHub: rellenar nombre, web y LinkedIn en sus campos (a mano).

@@ -23,11 +23,12 @@
     "homepanelRepo": "https://github.com/gomila17/homepanel"
   },
   "career": {
-    "company": "Inetum",
     "start": "2022-10",
     "stages": [
       {
         "id": "intern",
+        "company": "Inetum",
+        "key": "i",
         "title": "Software Developer Intern",
         "short": "Intern",
         "start": "2022-10",
@@ -36,6 +37,8 @@
       },
       {
         "id": "dev",
+        "company": "Inetum",
+        "key": "d",
         "title": "Java Developer",
         "short": "Java Developer",
         "start": "2023-07",
@@ -44,11 +47,23 @@
       },
       {
         "id": "senior",
+        "company": "Inetum",
+        "key": "s",
         "title": "Senior Software Developer",
         "short": "Senior",
         "start": "2026-01",
-        "end": null,
+        "end": "2026-12",
         "tech": ["Java", "Spring Framework", "Oracle", "SQL", "PL/SQL", "REST", "SOAP", "ExtJS"]
+      },
+      {
+        "id": "vw",
+        "company": "Volkswagen Group Services Barcelona",
+        "key": "v",
+        "title": "Software Engineer",
+        "short": "VW",
+        "start": "2026-12",
+        "end": null,
+        "tech": ["Java 8", "Java 17", "IBM WebSphere", "DB2"]
       }
     ]
   },
@@ -60,8 +75,8 @@
     }
   },
   "stack": {
-    "daily": ["Java 8", "Spring Framework", "JPA", "Oracle Database", "SQL", "PL/SQL", { "i18n": "st.tune" }, "REST", "SOAP", "SoapUI", "ExtJS", "Maven", "Git", "IntelliJ IDEA", "Scrum"],
-    "known": ["Docker", "Portainer", "Proxmox", "Debian", "Linux", "Cloudflare Tunnel", "Nginx Proxy Manager", "AdGuard Home", "Tailscale", "n8n", "Python", "FastAPI", "htmx", "Claude Code", { "i18n": "st.agents" }],
+    "daily": ["Java 8", "Java 17", "IBM WebSphere", "DB2", "SQL", "Git"],
+    "known": ["Spring Framework", "JPA", "Oracle Database", "PL/SQL", { "i18n": "st.tune" }, "REST", "SOAP", "SoapUI", "ExtJS", "Maven", "IntelliJ IDEA", "Scrum", "Docker", "Portainer", "Proxmox", "Debian", "Linux", "Cloudflare Tunnel", "Nginx Proxy Manager", "AdGuard Home", "Tailscale", "n8n", "Python", "FastAPI", "htmx", "Claude Code", { "i18n": "st.agents" }],
     "exploring": [{ "i18n": "st.x1" }, { "i18n": "st.x2" }, { "i18n": "st.x3" }, { "i18n": "st.x4" }]
   },
   "certifications": [

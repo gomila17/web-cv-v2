@@ -8,7 +8,7 @@
 /* Puntos sutiles junto a la escala, desvanecidos hacia la esquina */
 .dots{position:absolute;left:0;top:0;width:min(34rem,86%);height:26rem;z-index:-1;pointer-events:none;background:radial-gradient(var(--dot) 1px,transparent 1.6px) 0 0/20px 20px;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 0 0,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 80% 80% at 0 0,#000 10%,transparent 72%)}
 .company{color:var(--muted);max-width:var(--measure);margin-bottom:34px}
-.company strong{color:var(--text)}
+.job h3 .at{font-weight:400;color:var(--muted)}
 
 /* Cota: tramos con flex proporcional a los meses (9, 30 y 9+) */
 .cota{position:relative;display:flex;margin:0 0 40px;padding-bottom:30px}
