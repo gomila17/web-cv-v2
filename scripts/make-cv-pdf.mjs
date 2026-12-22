@@ -8,6 +8,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { writeCvHash } from './cv-hash.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -49,4 +50,5 @@ for (const l of ['es', 'en']) {
 }
 server.close();
 fs.rmSync(path.join(DIST, '.cv-profile'), { recursive: true, force: true });
+if (!failed) writeCvHash();
 process.exit(failed ? 1 : 0);

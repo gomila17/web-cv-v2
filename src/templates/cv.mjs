@@ -19,24 +19,20 @@ const withoutLastSentence = (text) => {
   if (out === text || !out.endsWith('.')) throw new Error('cv: a.p2 ya no termina en una frase suelta que quitar');
   return out;
 };
-const PREFIX ={ intern: 'i', dev: 'd', senior: 's' };
-
 export default function render(ctx) {
   const { t, esc, tr, facts, locale, paths } = ctx;
   const { person, links, site } = facts;
   const has = (key) => { try { t(key); return true; } catch { return false; } };
 
   const jobs = [...facts.career.stages].reverse().map((s) => {
-    const p = PREFIX[s.id];
+    const p = s.key;
     const bullets = [];
     for (let i = 1; has(`e.${p}.${i}`); i++) bullets.push(`        <li>${t(`e.${p}.${i}`)}</li>`);
+    const list = bullets.length ? `\n      <ul>\n${bullets.join('\n')}\n      </ul>` : '';
+    const tech = s.tech.length ? `\n      <p class="cv-tech">${s.tech.map(esc).join(' · ')}</p>` : '';
     return `    <article class="cv-job">
-      <h3>${esc(s.title)} <span>· Inetum</span></h3>
-      <p class="cv-when">${t(`e.${p}.w`)}</p>
-      <ul>
-${bullets.join('\n')}
-      </ul>
-      <p class="cv-tech">${s.tech.map(esc).join(' · ')}</p>
+      <h3>${esc(s.title)} <span>· ${esc(s.company)}</span></h3>
+      <p class="cv-when">${t(`e.${p}.w`)}</p>${list}${tech}
     </article>`;
   }).join('\n');
 

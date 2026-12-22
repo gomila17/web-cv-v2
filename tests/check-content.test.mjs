@@ -101,7 +101,7 @@ test('falla si una referencia i18n de facts no existe', () => {
 
 test('falla si el HTML en línea o los huecos difieren entre idiomas', () => {
   assert.equal(runOnCopy((d) => edit(d, 'en.json', (j) => { j['h.title'] = j['h.title'].replace(/<\/?em>/g, ''); })).code, 1);
-  assert.equal(runOnCopy((d) => edit(d, 'en.json', (j) => { j['a.p1'] = j['a.p1'].replace('{years}', 'four'); })).code, 1);
+  assert.equal(runOnCopy((d) => edit(d, 'en.json', (j) => { j['e.co'] = j['e.co'].replace('{years}', 'four'); })).code, 1);
   assert.equal(runOnCopy((d) => edit(d, 'es.json', (j) => { j['h.ai'] += ' <script>x</script>'; })).code, 1);
 });
 

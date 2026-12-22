@@ -39,6 +39,8 @@ const jsonForScript = (value) => JSON.stringify(value, null, 2)
   .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
   .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
+const currentStage = (career) => career.stages.find((s) => s.end === null) ?? career.stages.at(-1);
+
 /** Datos estructurados schema.org: Person + WebSite, enlazados por @id. Todo sale de facts. */
 function structuredData(ctx, { siteUrl, pageUrl, title, desc }) {
   const { facts, locale } = ctx;
@@ -63,7 +65,7 @@ function structuredData(ctx, { siteUrl, pageUrl, title, desc }) {
     // Stack de uso diario: lo que de verdad le asocia a "backend Java".
     knowsAbout: unique(stack.daily.map(text)),
     sameAs: [links.linkedin, links.github],
-    worksFor: { '@type': 'Organization', name: career.company },
+    worksFor: { '@type': 'Organization', name: currentStage(career).company },
     alumniOf: education.map((e) => ({
       '@type': 'EducationalOrganization',
       name: e.school,

@@ -42,7 +42,7 @@ Por qué así: una carpeta por tipo de trabajo, así cada subagente edita ficher
 | `pv.*` | página de privacidad y cookies (§8) | | |
 
 **`facts.json`**: lo único y no traducible. Campos que el validador exige:
-`person{name, fullName, role, city, email}` · `site{url, defaultLocale, locales[{code,label,name,path}]}` · `links{linkedin, github, homepanelRepo}` (los tres son obligatorios y deben ser `https://`; `homepanelRepo` lo exige `check-content.mjs`) · `career{start: AAAA-MM, stages[{id, title, short, start, end|null, tech[]}]}` · `certifications[{id, name, issuer, date: AAAA-MM-DD, verifyUrl}]` · `stack{daily[], known[], exploring[]}` · `languages[{code, level}]`. También `projects.homepanel` y `education[]`. `stack.trainingOnly` ya no existe.
+`person{name, fullName, role, city, email}` · `site{url, defaultLocale, locales[{code,label,name,path}]}` · `links{linkedin, github, homepanelRepo}` (los tres son obligatorios y deben ser `https://`; `homepanelRepo` lo exige `check-content.mjs`) · `career{start: AAAA-MM, stages[{id, key, company, title, short, start, end|null, tech[]}]}` (`key` da las claves `e.<key>.w` y `e.<key>.1…`; las viñetas y `tech` pueden faltar) · `certifications[{id, name, issuer, date: AAAA-MM-DD, verifyUrl}]` · `stack{daily[], known[], exploring[]}` · `languages[{code, level}]`. También `projects.homepanel` y `education[]`. `stack.trainingOnly` ya no existe.
 Un elemento de lista es un literal (`"Java 8"`) o una referencia `{ "i18n": "st.tune" }`; los objetos con `"i18n": {…}` apuntan a claves de los diccionarios, y deben existir.
 
 **¿facts o es/en?** Si cambia con el idioma → es/en. Nombres propios, URLs, fechas ISO, tecnologías y notas → facts. Las fechas *mostradas* ("mar 2026") son texto de cada idioma y deben coincidir con las ISO de facts (lo vigila la revisión).
@@ -99,3 +99,14 @@ Hoy la web **no necesita aviso de cookies**: no hay analítica, publicidad ni re
 **Si se añade analítica, un embed o cualquier otro almacenamiento o recurso de terceros**: antes, banner de consentimiento (rechazar tan fácil como aceptar y sin cargar nada hasta aceptar), actualizar `pv.*` en los dos idiomas, la CSP de Nginx y ese test.
 
 La página declara logs de Nginx con 30 días como máximo. La rotación por defecto de Debian (14 días) lo cumple; se verifica en el despliegue (`deploy/README.md`, Mantenimiento).
+
+## 9. Perfil profesional desde una sola fuente
+
+`content/` alimenta la web, el PDF, el README del perfil de GitHub y los textos de LinkedIn.
+
+1. Editar `content/facts.json`, `es.json` y `en.json`.
+2. `npm run perfil`: web en `dist/`, PDF en `src/static/cv/`, README e imágenes en `out/perfil/github/`, LinkedIn en `out/perfil/linkedin/` (dice qué bloques han cambiado).
+3. `npm test` y revisar (`npm run dev`, los PDF, el README y los textos).
+4. Publicar, con aprobación: la web y el PDF al fusionar en `main`; `npm run publicar:github` abre un PR en el repo del perfil; LinkedIn se pega a mano y después `node scripts/build-profile.mjs --pegado`.
+
+El repo es público: en `content/` solo entra lo que se publicaría. El diagrama es el de la web (`homelab-diagram.mjs`); las cabeceras del README salen de `perfil/`.

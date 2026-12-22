@@ -9,52 +9,18 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { fullYears, monthOf, buildDate } from './dates.mjs';
+import { facts, site, now, years, versions, makeCtx, PRIVACY_PATHS, readJSON } from './context.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const fromRoot = (...p) => path.join(ROOT, ...p);
-const readJSON = (p) => JSON.parse(fs.readFileSync(fromRoot(p), 'utf8'));
 
 // Orden de capas de CONTRACTS.md §4; las secciones, en el orden de la página (DESIGN.md §4).
 const CSS_LAYERS = ['tokens', 'base', 'layout', 'components', 'sections/*', 'motion', 'print'];
 const SECTION_ORDER = ['hero', 'about', 'pillars', 'experience', 'project', 'homelab', 'stack', 'education', 'footer'];
 
-// Página de privacidad y cookies: una URL por idioma (no es una sección de la portada ni entra en el sitemap).
-const PRIVACY_PATHS = { es: '/es/privacidad/', en: '/en/privacy/' };
-
 const started = performance.now();
-const now = buildDate();
-const facts = readJSON('content/facts.json');
-const site = facts.site;
-
-const years = fullYears(facts.career.start, now);
-const today = monthOf(now); // 'AAAA-MM' (UTC): fin del tramo en curso de la cota
-const headJs = fromRoot('src/scripts/head.js');
-// Escapado aquí una sola vez: '</' dentro de un <script> inline cerraría la etiqueta antes de tiempo.
-const headScript = fs.existsSync(headJs) ? fs.readFileSync(headJs, 'utf8').trim().replace(/<\//g, '<\\/') : '';
-
-/** Hash corto del contenido de cada fichero versionado (lo rellena main() al generarlos, antes de las páginas). */
-const versions = {};
 const shortHash = (data) => createHash('sha256').update(data).digest('hex').slice(0, 10);
-
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-
-/** Contexto de render (forma en src/templates/README.md). Igual para todos los partials de una página. */
-function makeCtx(locale, home, alternatesOverride) {
-  const dict = readJSON(`content/${locale}.json`);
-  const words = (dict['num.words'] ?? '').split(',');
-  const yearsText = years >= 1 && years <= words.length ? words[years - 1] : String(years);
-  const t = (key) => {
-    if (!Object.hasOwn(dict, key)) throw new Error(`clave "${key}" no existe en content/${locale}.json`);
-    return dict[key].replaceAll('{years}', yearsText);
-  };
-  const tr = (item) => (typeof item === 'string' ? esc(item) : t(item.i18n));
-  const alternates = alternatesOverride ?? Object.fromEntries(site.locales.map((l) => [l.code, l.path]));
-  // Ruta absoluta desde la raíz de dist/; styles.css y main.js llevan ?v=<hash> para la caché de 1 año (nginx.conf).
-  const asset = (p) => { const rel = String(p).replace(/^\/+/, ''); return '/' + rel + (versions[rel] ? `?v=${versions[rel]}` : ''); };
-  return { locale, t, facts, esc, tr, years, today, headScript, paths: { home, alternates, asset, privacy: PRIVACY_PATHS[locale] } };
-}
 
 /** Importa cada partial por separado (layout al final). Un error de sintaxis en un partial que importa
  *  layout llegaría sin nombre de fichero (Node 21 no lo pone en err.stack); así se sabe cuál es. */

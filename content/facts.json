@@ -23,11 +23,12 @@
     "homepanelRepo": "https://github.com/gomila17/homepanel"
   },
   "career": {
-    "company": "Inetum",
     "start": "2022-10",
     "stages": [
       {
         "id": "intern",
+        "company": "Inetum",
+        "key": "i",
         "title": "Software Developer Intern",
         "short": "Intern",
         "start": "2022-10",
@@ -36,6 +37,8 @@
       },
       {
         "id": "dev",
+        "company": "Inetum",
+        "key": "d",
         "title": "Java Developer",
         "short": "Java Developer",
         "start": "2023-07",
@@ -44,11 +47,23 @@
       },
       {
         "id": "senior",
+        "company": "Inetum",
+        "key": "s",
         "title": "Senior Software Developer",
         "short": "Senior",
         "start": "2026-01",
-        "end": null,
+        "end": "2026-12",
         "tech": ["Java", "Spring Framework", "Oracle", "SQL", "PL/SQL", "REST", "SOAP", "ExtJS"]
+      },
+      {
+        "id": "vw",
+        "company": "Volkswagen Group Services Barcelona",
+        "key": "v",
+        "title": "Software Engineer",
+        "short": "VW",
+        "start": "2026-12",
+        "end": null,
+        "tech": []
       }
     ]
   },
