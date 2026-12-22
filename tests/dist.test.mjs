@@ -90,3 +90,9 @@ test('iconos: svg, png 48, ico en la raíz y apple-touch-icon, enlazados en toda
     for (const href of ['/favicon.svg', '/favicon-48.png', '/favicon.ico', '/apple-touch-icon.png']) assert.ok(h.includes(`href="${href}`), `${p}: falta ${href}`);
   }
 });
+
+test('el enlace al CV lleva la versión del PDF, para que ninguna caché sirva uno antiguo', () => {
+  for (const code of ['es', 'en']) {
+    assert.match(page(`${code}/index.html`), new RegExp(`href="/cv/Toni-Gomila-CV-${code.toUpperCase()}\\.pdf\\?v=[0-9a-f]{10}"`), code);
+  }
+});

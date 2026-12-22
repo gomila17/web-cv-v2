@@ -102,6 +102,11 @@ async function main() {
   write('styles.css', css);
   write('main.js', js);
   Object.assign(versions, { 'styles.css': shortHash(css), 'main.js': shortHash(js) });
+  // Los PDF también: si no, Cloudflare sigue sirviendo el anterior hasta que caduca su caché.
+  for (const { code } of site.locales) {
+    const rel = `cv/Toni-Gomila-CV-${code.toUpperCase()}.pdf`;
+    versions[rel] = shortHash(fs.readFileSync(fromRoot('src/static', rel)));
+  }
   for (const l of site.locales) {
     const dir = l.path.replace(/^\/+/, '');
     render(`${dir}index.html`, partials.layout, makeCtx(l.code, l.path));
