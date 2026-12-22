@@ -105,7 +105,7 @@ La página declara logs de Nginx con 30 días como máximo. La rotación por def
 `content/` alimenta la web, el PDF, el README del perfil de GitHub y los textos de LinkedIn.
 
 1. Editar `content/facts.json`, `es.json` y `en.json`.
-2. `npm run perfil`: web en `dist/`, PDF en `src/static/cv/`, README e imágenes en `out/perfil/github/`, LinkedIn en `out/perfil/linkedin/` (dice qué bloques han cambiado).
+2. `npm run perfil` (los PDF nuevos entran en `dist/` en el siguiente build): web en `dist/`, PDF en `src/static/cv/`, README e imágenes en `out/perfil/github/`, LinkedIn en `out/perfil/linkedin/` (dice qué bloques han cambiado).
 3. `npm test` y revisar (`npm run dev`, los PDF, el README y los textos).
 4. Publicar, con aprobación: la web y el PDF al fusionar en `main`; `npm run publicar:github` abre un PR en el repo del perfil; LinkedIn se pega a mano y después `node scripts/build-profile.mjs --pegado`.
 

@@ -104,7 +104,7 @@ ${numbered(t, `e.${current.key}.`).map((x) => `- ${md(x)}`).concat(`- Antes: ${p
 
 ## 🏠 Mi homelab
 
-${md(t('hm.lead'))}
+${md(t('hm.lead').replace(', y las decisiones que hay detrás', ''))}
 
 <img src="assets/homelab.svg" alt="${plain(t('g.dw')).replace(/"/g, '&quot;')}" width="100%"/>
 
@@ -129,6 +129,27 @@ ${BADGES.map((b) => badge(...b)).join('\n')}
 <div align="center">
   <sub><a href="${site.url}">${bare(site.url)}</a></sub>
 </div>`;
+}
+
+/** Vista local del README, parecida a la de GitHub. Solo entiende lo que usa readme(); las insignias se cargan de shields.io. */
+function preview(markdown) {
+  const inline = (s) => s
+    .replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2">')
+    .replace(/\[((?:<img[^>]*>|[^\]])+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const body = markdown.split(/\n{2,}/).map((block) => {
+    const text = inline(block.replace(/src="assets\//g, 'src="github/assets/'));
+    if (text.startsWith('## ')) return `<h2>${text.slice(3)}</h2>`;
+    if (text.startsWith('- ')) return `<ul>${text.split('\n').map((l) => `<li>${l.slice(2)}</li>`).join('')}</ul>`;
+    if (text.startsWith('|')) return `<table>${text.split('\n').filter((l) => !/^\|[-|]+$/.test(l)).map((l) => `<tr>${l.split('|').slice(1, -1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+    return /^<[/!]?(div|img|br|sub|!--)/.test(text) ? text : `<p>${text}</p>`;
+  }).join('\n');
+  return `<!doctype html>
+<html lang="${README_LOCALE}"><head><meta charset="utf-8"><title>Vista del README</title>
+<style>body{max-width:860px;margin:32px auto;padding:0 16px;background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,sans-serif}a{color:#58a6ff}img{max-width:100%}h2{border-bottom:1px solid #30363d;padding-bottom:.3em}td{border:1px solid #30363d;padding:6px 13px}</style></head>
+<body>
+${body}
+</body></html>`;
 }
 
 /** Un bloque por cada campo de LinkedIn, en el orden en que se rellenan. */
@@ -177,6 +198,7 @@ write('github/assets/whoami.svg', image('whoami.svg'));
 write('github/assets/homelab.svg', diagramSvg(ctx));
 const texts = site.locales.map(({ code, path: home }) => [code, toMarkdown(linkedin(makeCtx(code, home)))]);
 for (const [code, text] of texts) write(`linkedin/linkedin.${code}.md`, text);
+write('vista-readme.html', preview(readme(ctx)));
 // La misma guardia de privacidad que pasa la web (CONTRACTS.md §7).
 execFileSync(process.execPath, [fromRoot('scripts/check-content.mjs'), '--scan', OUT], { stdio: 'inherit' });
 
