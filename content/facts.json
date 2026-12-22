@@ -71,7 +71,7 @@
     "homepanel": {
       "name": "homepanel",
       "repo": "https://github.com/gomila17/homepanel",
-      "tech": ["Python", "FastAPI", "Jinja2", "htmx", "n8n", "Proxmox", "Vikunja", "AdGuard", "Nginx Proxy Manager", "Cloudflare"]
+      "tech": ["Python", "FastAPI", "Jinja2", "JavaScript", "Pulse", "AdGuard", "Nginx Proxy Manager", "Cloudflare"]
     }
   },
   "stack": {
