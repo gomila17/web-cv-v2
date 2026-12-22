@@ -62,7 +62,7 @@ function image(file) {
 }
 
 const BADGES = [
-  ['Java', 'ED8B00', 'openjdk'], ['Spring', '6DB33F', 'spring'], ['Oracle', 'F80000', 'oracle'], ['Proxmox', 'E57000', 'proxmox'],
+  ['Java', 'ED8B00', 'openjdk'], ['Proxmox', 'E57000', 'proxmox'],
   ['Docker', '2496ED', 'docker'], ['Cloudflare', 'F38020', 'cloudflare'], ['n8n', 'EA4B71', 'n8n'], ['Debian', 'A81D33', 'debian'], ['Git', 'F05032', 'git'],
 ];
 const badge = (label, color, logo) => `![${label}](https://img.shields.io/badge/${encodeURIComponent(label)}-${color}?style=for-the-badge&logo=${logo}&logoColor=white)`;

@@ -63,7 +63,7 @@
         "short": "VW",
         "start": "2026-12",
         "end": null,
-        "tech": []
+        "tech": ["Java 8", "Java 17", "IBM WebSphere", "DB2"]
       }
     ]
   },
@@ -75,8 +75,8 @@
     }
   },
   "stack": {
-    "daily": ["Java 8", "Spring Framework", "JPA", "Oracle Database", "SQL", "PL/SQL", { "i18n": "st.tune" }, "REST", "SOAP", "SoapUI", "ExtJS", "Maven", "Git", "IntelliJ IDEA", "Scrum"],
-    "known": ["Docker", "Portainer", "Proxmox", "Debian", "Linux", "Cloudflare Tunnel", "Nginx Proxy Manager", "AdGuard Home", "Tailscale", "n8n", "Python", "FastAPI", "htmx", "Claude Code", { "i18n": "st.agents" }],
+    "daily": ["Java 8", "Java 17", "IBM WebSphere", "DB2", "SQL", "Git"],
+    "known": ["Spring Framework", "JPA", "Oracle Database", "PL/SQL", { "i18n": "st.tune" }, "REST", "SOAP", "SoapUI", "ExtJS", "Maven", "IntelliJ IDEA", "Scrum", "Docker", "Portainer", "Proxmox", "Debian", "Linux", "Cloudflare Tunnel", "Nginx Proxy Manager", "AdGuard Home", "Tailscale", "n8n", "Python", "FastAPI", "htmx", "Claude Code", { "i18n": "st.agents" }],
     "exploring": [{ "i18n": "st.x1" }, { "i18n": "st.x2" }, { "i18n": "st.x3" }, { "i18n": "st.x4" }]
   },
   "certifications": [

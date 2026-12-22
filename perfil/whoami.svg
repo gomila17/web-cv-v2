@@ -28,7 +28,7 @@
   <g class="l1"><text x="28" y="76" class="p">toni@homelab:~$</text><text x="196" y="76" class="c">cat sobre_mi.yml</text></g>
   <g class="l2"><text x="28" y="108" class="k">rol:</text><text x="100" y="108" class="v">{{currentTitle}} @ {{company}}</text></g>
   <g class="l3"><text x="28" y="132" class="k">base:</text><text x="100" y="132" class="v">{{city}}</text></g>
-  <g class="l4"><text x="28" y="156" class="k">trabajo:</text><text x="130" y="156" class="v">[Java, Spring, Oracle]</text></g>
+  <g class="l4"><text x="28" y="156" class="k">trabajo:</text><text x="130" y="156" class="v">[Java, IBM WebSphere, DB2]</text></g>
   <g class="l5"><text x="28" y="180" class="k">casa:</text><text x="100" y="180" class="v">[Proxmox, Docker, Cloudflare, n8n]</text></g>
   <g class="l6"><text x="28" y="204" class="k">ahora:</text><text x="116" y="204" class="v">"más self-hosting, multimedia e IA local"</text></g>
   <g class="l7"><text x="28" y="236" class="p">toni@homelab:~$</text><rect class="cur" x="198" y="222" width="10" height="18" fill="#7ee787"/></g>
