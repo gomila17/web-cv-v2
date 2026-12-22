@@ -81,10 +81,10 @@ test('falla con un campo de teléfono en facts', () => {
 });
 
 test('falla con un término privado de PRIVACY_TERMS sin imprimirlo', () => {
-  const r = runOnCopy(null, { PRIVACY_TERMS: 'termino-de-prueba,Vikunja' });
+  const r = runOnCopy(null, { PRIVACY_TERMS: 'termino-de-prueba,Logbook' });
   assert.equal(r.code, 1);
   assert.match(r.out, /término privado n\.º 2/);
-  assert.doesNotMatch(r.out.split('\n').filter((l) => l.includes('término privado')).join('\n'), /Vikunja/);
+  assert.doesNotMatch(r.out.split('\n').filter((l) => l.includes('término privado')).join('\n'), /Logbook/);
 });
 
 test('falla si facts.json pierde un campo obligatorio', () => {
