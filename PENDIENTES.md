@@ -64,7 +64,6 @@ Preparada el 2026-10-18: CI verde, release `latest` publicada, guía en `deploy/
 
 ## Hecho en esta ronda
 
-- Historial público limpio: fuera el primer borrador de contenido (revelaba el tipo de trámite y un servicio expuesto del homelab) y nombres internos; releases antiguas borradas; lista privada local ampliada. Respaldo del historial anterior en un bundle fuera de git.
 - 404: los enlaces de la cabecera llevan a la portada del idioma.
 - El script inline se escapa una sola vez en el build.
 - La guardia de privacidad no imprime lo que encuentra y detecta teléfonos en atributos y enlaces `tel:`.
