@@ -31,6 +31,7 @@
 @keyframes drift{to{transform:translate3d(-48px,34px,0) scale(1.1)}}
 @keyframes focus-in{from{outline-offset:8px;outline-color:transparent}}
 @keyframes hl-go{0%{opacity:0;transform:translate(0,0)}6%{opacity:1}34%{opacity:1;transform:translate(var(--dx,0),var(--dy,0))}42%,100%{opacity:0;transform:translate(var(--dx,0),var(--dy,0))}}
+@keyframes hl-via{0%{opacity:0;offset-distance:0%}6%{opacity:1}34%{opacity:1;offset-distance:100%}42%,100%{opacity:0;offset-distance:100%}}
 @keyframes par{to{translate:0 var(--py)}}
 @keyframes par-photo{to{translate:0 var(--py);scale:.93}}
 @keyframes mask-rise{from{transform:translateY(115%)}}

@@ -96,3 +96,15 @@ test('el enlace al CV lleva la versión del PDF, para que ninguna caché sirva u
     assert.match(page(`${code}/index.html`), new RegExp(`href="/cv/Toni-Gomila-CV-${code.toUpperCase()}\\.pdf\\?v=[0-9a-f]{10}"`), code);
   }
 });
+
+test('diagrama: el nombre accesible es solo el título, la descripción va aparte y el proxy llega a la web en las dos disposiciones', () => {
+  for (const l of ['es', 'en']) {
+    const svgs = fs.readFileSync(path.join(DIST, l, 'index.html'), 'utf8').match(/<svg class="hl-svg[\s\S]*?<\/svg>/g);
+    assert.equal(svgs.length, 2, l);
+    for (const s of svgs) {
+      assert.match(s, /aria-labelledby="(hl[wt])-t" aria-describedby="\1-d"/, l);
+      assert.equal(s.match(/class="hl-line"/g).length, 6, `${l}: seis flechas`);
+      assert.equal(s.match(/class="hl-dot hl-via /g).length, 1, `${l}: flecha con esquinas del proxy a la web`);
+    }
+  }
+});

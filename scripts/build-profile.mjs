@@ -48,7 +48,7 @@ function diagramSvg(ctx) {
   const [w, h] = svg.match(/viewBox="0 0 (\d+) (\d+)"/).slice(1);
   return svg
     .replace(/<g aria-hidden="true">[\s\S]*?<\/g>\s*(?=<\/svg>)/, '') // sin los paquetes animados
-    .replace(' class="hl-svg hl-wide"', ` class="hl-svg" width="${w}" height="${h}"`)
+    .replace(' class="hl-svg hl-wide"', ` class="hl-svg hl-wide" width="${w}" height="${h}"`)
     .replace('<defs>', `<style>\n${light}\n:root{${dark}}\n${rules}\n</style>\n  <defs>`);
 }
 
