@@ -101,13 +101,13 @@ AA calculado; foco visible; enlace de salto; objetivos táctiles ≥ 44 px; un s
 ## 10. Notas para la implementación (fase 4)
 
 - Hecho en la fase 4: CSS y JS en ficheros propios (`src/styles`, `src/scripts`) y textos en `content/es.json` y `content/en.json`, con las claves de la referencia.
-- Hecho: una sola fuente para el diagrama del homelab, `src/templates/homelab-diagram.mjs`, con las dos disposiciones (horizontal desde 960 px, vertical en móvil). `drafts/diseno/homelab-diagrama.svg` queda como histórico.
+- Hecho: una sola fuente para el diagrama del homelab, `src/templates/homelab-diagram.mjs`, con las dos disposiciones (horizontal desde 960 px, vertical en móvil).
 - Hecho: la foto del hero es `assets/foto-recorte.webp` (fuente `foto-recorte.png`), sin respaldo `onerror`.
 - Los rangos de animación de la cota y el diagrama están afinados para las alturas actuales: revisarlos si cambian mucho.
 
 ## 11. Pendiente y fuera de este documento
 
-- **Por verificar en fase 5:** Firefox y Safari reales, lector de pantalla, movimiento reducido y sin JS reales, escritorio a tamaño real, 320 px, impresión, fluidez a 60 fps.
+- **Por verificar:** Safari real y lector de pantalla real (Firefox y WebKit de Playwright, probados el 2026-12-27), movimiento reducido y sin JS reales, escritorio a tamaño real, 320 px, impresión, fluidez a 60 fps.
 - **Rasgos que las guías desaconsejan y se mantienen por decisión de Toni:** números de sección, etiqueta sobre los títulos, filetes laterales de color. Candidatos a pulir más adelante.
 - **Contenido abierto:** Spring Boot `[REVISAR]` (en "conozco", pendiente de decisión de Toni), PDF del CV sin teléfono y capturas de homepanel (opcional).
 - **SEO de redacción:** títulos y descripciones por idioma ya escritos (`t.title`, `t.desc` en `content/es.json` y `content/en.json`).

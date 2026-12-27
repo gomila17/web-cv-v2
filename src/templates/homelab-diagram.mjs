@@ -27,7 +27,7 @@
  */
 const NODES = [
   { id: 'internet', tone: 'mut',
-    wide: { g: 1, box: [24, 100, 120, 190, 14], items: [['t', 84, 128, 'Internet'], ['s', 84, 147, '@g.vis'], ['dash', 'M40 190H128'], ['t', 84, 226, '@g.dev'], ['s', 84, 245, '@g.away']] },
+    wide: { g: 1, box: [14, 100, 136, 190, 14], items: [['t', 82, 128, 'Internet'], ['s', 82, 147, '@g.vis'], ['dash', 'M30 190H134'], ['t', 82, 226, '@g.dev'], ['s', 82, 245, '@g.away']] },
     tall: { g: 0, box: [20, 16, 300, 56, 14], items: [['t', 170, 39, 'Internet'], ['s', 170, 58, '@g.t.net'], ['<m', 138, 98, '@g.t.tun'], ['<m', 278, 98, 'VPN']] } },
   { id: 'proxmox', tone: 'org', kind: 'frame',
     wide: { g: 0, box: [200, 24, 676, 470, 16], items: [['<t f-org', 220, 50, 'Proxmox VE'], ['<m', 312, 50, '@g.w.srv']] },
@@ -78,7 +78,7 @@ const NODES = [
   { id: 'single-node',
     wide: { g: 3, items: [['<s', 410, 376, '@g.node1'], ['<s', 410, 394, '@g.node2']] } },
   { id: 'monitor', tone: 'ok',
-    wide: { g: 4, box: [24, 345, 120, 110, 14], items: [['t', 84, 376, '@g.phone'], ['s', 84, 396, 'monitor'], ['s', 84, 413, '@g.indep'], ['m', 84, 437, '@g.hw'], ['m', 84, 486, '@g.watch']] },
+    wide: { g: 4, box: [14, 345, 136, 110, 14], items: [['t', 82, 376, '@g.phone'], ['s', 82, 396, 'monitor'], ['s', 82, 413, '@g.indep'], ['m', 82, 437, '@g.hw'], ['m', 82, 486, '@g.watch']] },
     tall: { g: 4, box: [40, 746, 260, 46, 14], items: [['t', 170, 765, '@g.phone'], ['s', 170, 782, '@g.t.mon']] } },
 ];
 
@@ -91,11 +91,13 @@ const KINDS = {
 
 // at = coordenada transversal de la línea (y si es horizontal, x si es vertical); dl = retraso del paquete
 // (los paquetes salen en el sentido del tráfico); gap = hueco hasta el destino para la punta de flecha.
+// via = esquinas intermedias [x, y] cuando la línea no puede ir recta (en lugar de at); los extremos también salen de las cajas.
 const EDGES = [
   { kind: 'web', from: 'internet', to: 'tunnel', wide: { at: 130, dl: '0s' }, tall: { at: 130, dl: '0s' } },
   { kind: 'vpn', from: 'internet', to: 'tailscale', wide: { at: 255, dl: '1.1s' }, tall: { at: 270, dl: '.3s' } },
   { kind: 'web', from: 'tunnel', to: 'proxy', wide: { at: 130, dl: '.45s' }, tall: { at: 130, dl: '.7s' } },
   { kind: 'web', from: 'proxy', to: 'stacks', wide: { at: 130, dl: '.8s' }, tall: { at: 170, dl: '1.1s' } },
+  { kind: 'web', from: 'proxy', to: 'webcv', wide: { via: [[375, 146], [375, 458]], dl: '.8s' }, tall: { via: [[28, 318], [28, 566], [170, 566]], dl: '1.1s' } },
   { kind: 'mon', from: 'monitor', to: 'proxmox', wide: { at: 400, dl: '1.7s' }, tall: { at: 170, dl: '1.7s', gap: 4 } },
 ];
 
@@ -105,11 +107,21 @@ const LAYOUTS = [
   { key: 'tall', cls: 'hl-tall', id: 'hlt', w: 340, h: 806, axis: 'v', desc: 'g.dt' },
 ];
 
+/** Punto del borde de una caja frente a la esquina [x, y], separado `gap`. */
+function edgePoint([bx, by, bw, bh], [x, y], gap = 0) {
+  if (x >= bx && x <= bx + bw) return [x, y < by ? by - gap : by + bh + gap];
+  return [x < bx ? bx - gap : bx + bw + gap, y];
+}
+
 /** Extremos de una arista a partir de las cajas: sale del borde del origen y llega al del destino menos el hueco. */
 function edgeLine(edge, L, byId) {
   const [fx, fy, fw, fh] = byId[edge.from][L.key].box;
   const [tx, ty, tw, th] = byId[edge.to][L.key].box;
-  const { at, gap = 2 } = edge[L.key];
+  const { at, via, gap = 2 } = edge[L.key];
+  if (via) {
+    const pts = [edgePoint([fx, fy, fw, fh], via[0]), ...via, edgePoint([tx, ty, tw, th], via.at(-1), gap)];
+    return { d: `M${pts.map((p) => p.join(' ')).join('L')}` };
+  }
   if (L.axis === 'h') {
     const fwd = tx >= fx + fw;
     return { x1: fwd ? fx + fw : fx, y1: at, x2: fwd ? tx - gap : tx + tw + gap, y2: at };
@@ -146,10 +158,12 @@ ${nodes.filter((n) => n[L.key].g === g).map(node).join('\n')}
   // Las líneas se encienden después de los nodos; los paquetes van en el orden en que salen.
   const edges = EDGES.filter((e) => e[L.key]).map((e) => ({ e, ...edgeLine(e, L, byId) }))
     .sort((a, b) => parseFloat(a.e[L.key].dl) - parseFloat(b.e[L.key].dl));
-  const lines = edges.map(({ x1, y1, x2, y2 }) => `  <path class="hl-line" d="M${x1} ${y1}${L.axis === 'h' ? `H${x2}` : `V${y2}`}" marker-end="url(#${L.id}-ar)"/>`).join('\n');
-  const dots = edges.map(({ e, x1, y1, x2, y2 }) => `    <circle class="hl-dot ${KINDS[e.kind].dot}" r="3.4" cx="${x1}" cy="${y1}" style="--dx:${x2 - x1}px;--dy:${y2 - y1}px;--dl:${e[L.key].dl}"/>`).join('\n');
+  const lines = edges.map(({ d, x1, y1, x2, y2 }) => `  <path class="hl-line" d="${d ?? `M${x1} ${y1}${L.axis === 'h' ? `H${x2}` : `V${y2}`}`}" marker-end="url(#${L.id}-ar)"/>`).join('\n');
+  const dots = edges.map(({ e, d, x1, y1, x2, y2 }) => d
+    ? `    <circle class="hl-dot hl-via ${KINDS[e.kind].dot}" r="3.4" style="offset-path:path('${d}');--dl:${e[L.key].dl}"/>`
+    : `    <circle class="hl-dot ${KINDS[e.kind].dot}" r="3.4" cx="${x1}" cy="${y1}" style="--dx:${x2 - x1}px;--dy:${y2 - y1}px;--dl:${e[L.key].dl}"/>`).join('\n');
 
-  return `<svg class="hl-svg ${L.cls}" viewBox="0 0 ${L.w} ${L.h}" role="img" aria-labelledby="${L.id}-t ${L.id}-d" xmlns="http://www.w3.org/2000/svg">
+  return `<svg class="hl-svg ${L.cls}" viewBox="0 0 ${L.w} ${L.h}" role="img" aria-labelledby="${L.id}-t" aria-describedby="${L.id}-d" xmlns="http://www.w3.org/2000/svg">
   <title id="${L.id}-t">${t('g.t')}</title>
   <desc id="${L.id}-d">${t(L.desc)}</desc>
   <defs>

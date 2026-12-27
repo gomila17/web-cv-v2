@@ -22,12 +22,15 @@ Lista viva de lo que queda por hacer o decidir. Fuente: revisión de la fase 5 (
 
 ### Queda abierto (menor)
 
-- [ ] Texto del diagrama: entre 960 y ~1100 px queda en ~11,3 px (objetivo 12); subirlo desborda una caja en inglés.
-- [ ] Diagrama: no hay flecha del proxy a "Web CV" (la descripción accesible sí dice que llega por el túnel).
+- [x] Texto del diagrama horizontal a 12 px o más desde 960 px (2026-12-27); las cajas de la izquierda son más anchas para que quepa el inglés.
+- [x] Diagrama: flecha del proxy a "Web CV" en las dos disposiciones, y la descripción accesible dice lo mismo (2026-12-27).
+- [x] Diagrama: el lector de pantalla recibía la descripción dos veces (en el nombre y como descripción); ahora el nombre es solo el título (2026-12-27).
+- [ ] Diagrama vertical en móvil: a 320 px las etiquetas pequeñas quedan en 9,2-9,7 px. Subirlas pide rehacer esa disposición.
 - [ ] Cookie `tg_lang` con valores raros (`en-US`): Nginx la ignora y el navegador/dev no. No ocurre en la práctica (`main.js` solo escribe `es` o `en`).
-- [ ] `drafts/diseno/homelab-diagrama.svg` está desactualizado (no se usa): borrarlo o regenerarlo si se quiere para el README de GitHub.
+- [x] Diagrama antiguo suelto de `drafts/diseno/` borrado: nada lo enlazaba (2026-12-27).
 - [ ] Opcional: fundido al cambiar de idioma conservando la sección.
-- [ ] Sin verificar de verdad: `nginx -t`, Firefox/Safari, lector de pantalla, red lenta, el workflow nuevo en GitHub.
+- [x] Firefox y WebKit de Playwright, red lenta simulada (3G) y nombres y orden del árbol de accesibilidad: sin fallos aparte del anterior (2026-12-27).
+- [ ] Sin verificar de verdad: `nginx -t`, Safari real (el WebKit de Playwright no lo es) y su recorrido de enlaces con teclado, un lector de pantalla real, el workflow nuevo en GitHub.
 
 ## Decisiones de Toni (resueltas el 2026-10-15)
 
@@ -59,7 +62,8 @@ Preparada el 2026-10-18: CI verde, release `latest` publicada, guía en `deploy/
 - [ ] Secreto `PRIVACY_TERMS` en GitHub con los términos privados (copia de `.privacy-terms`). Sin él, CI solo usa los patrones genéricos.
 - [ ] Google Search Console (y Bing): alta y envío del sitemap (solo con la web ya en `gomila.dev`). Si lista URL viejas indexadas, añadir 301.
 - [ ] LinkedIn y perfil de GitHub: titular "Toni Gomila · Backend Developer" y enlaces de ida y vuelta con la web.
-- [ ] Validar datos estructurados (Rich Results Test) y la tarjeta (LinkedIn Post Inspector).
+- [x] Sitemap y datos estructurados de `gomila.dev` válidos (2026-12-27): esquema de sitemaps.org y validator.schema.org, 0 errores y 0 avisos en `/es/` y `/en/`.
+- [ ] Rich Results Test de Google y la tarjeta (LinkedIn Post Inspector).
 - [ ] Tras el despliegue: confirmar rotación de logs (`/etc/logrotate.d/nginx`) y que `readlink /srv/web-cv/current` coincide con el release más reciente.
 
 ## Hecho en esta ronda
